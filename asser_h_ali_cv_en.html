@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asser H. Ali - CV</title>
+  <style>
+    :root {
+      --bg-light: #ffffff;
+      --bg-dark: #1e1e1e;
+      --text-light: #000000;
+      --text-dark: #f1f1f1;
+      --accent: #4a90e2;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    body.dark {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+    }
+    header {
+      padding: 1.5rem;
+      text-align: center;
+      background: linear-gradient(135deg, #4a90e2, #9013fe);
+      color: white;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      background: #eee;
+      padding: 0.5rem;
+      text-align: center;
+    }
+    nav button {
+      margin: 0 0.5rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    section {
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #ddd;
+    }
+    h2 {
+      color: var(--accent);
+    }
+    .skills li {
+      margin-bottom: 0.5rem;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #f5f5f5;
+    }
+    #topBtn {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px;
+      border: none;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Asser H. Ali</h1>
+    <p>Freelance Translator & Transcriber</p>
+  </header>
+  <nav>
+    <button onclick="window.print()">Print</button>
+    <button onclick="savePDF()">PDF</button>
+    <button onclick="toggleTheme()">Toggle Theme</button>
+  </nav>
+  <main>
+    <section>
+      <h2>About</h2>
+      <p>Experienced English-Arabic translator with a strong background in translation and transcription. Skilled in scientific translation, proofreading, and teaching. Professional, punctual, and versatile.</p>
+    </section>
+    <section>
+      <h2>Experience</h2>
+      <ul>
+        <li>Translator – Upwork (2018 – Present)</li>
+        <li>Website Translator – Home (2017 – Present)</li>
+        <li>English Translator – Bibliotheca Alexandrina (2014 – 2015)</li>
+        <li>English Instructor – Berlitz Egypt (2013 – 2014)</li>
+        <li>ESL Instructor – Songor University (2013)</li>
+        <li>Translator – Arab Academy for Science, Technology and Maritime Transport (2004 – 2011)</li>
+        <li>Freelance Translator – P&LA Egypt (1999 – 2002)</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <ul>
+        <li>Alexandria University – MBBS, Medicine (Very Good with Honours)</li>
+        <li>English Girls School – General Secondary Certificate (84.5%)</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li>English–Arabic Translation (Scientific & Medical)</li>
+        <li>Proofreading & Editing</li>
+        <li>Medical & General Transcription</li>
+        <li>Teaching & Communication</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Languages</h2>
+      <ul>
+        <li>Arabic (Native)</li>
+        <li>English (Fluent)</li>
+        <li>French (Good)</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Accomplishments</h2>
+      <ul>
+        <li>Author of the book: <em>Hait Lak (I’m Yours)</em></li>
+        <li>Translator of the book: <em>Radical</em> by Maajid Nawaz</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:assourster@gmail.com">assourster@gmail.com</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/asser-h-ali-49383213" target="_blank">linkedin.com/in/asser-h-ali</a></p>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 Asser H. Ali</p>
+  </footer>
+  <button id="topBtn" onclick="topFunction()">↑</button>
+  <script>
+    function toggleTheme(){
+      document.body.classList.toggle("dark");
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    }
+    function savePDF(){
+      window.print();
+    }
+    let topBtn = document.getElementById("topBtn");
+    window.onscroll = function(){ scrollFunction(); };
+    function scrollFunction(){
+      if(document.body.scrollTop > 100 || document.documentElement.scrollTop > 100){
+        topBtn.style.display = "block";
+      } else {
+        topBtn.style.display = "none";
+      }
+    }
+    function topFunction(){
+      document.body.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
+    }
+    window.onload = function(){
+      if(localStorage.getItem("theme") === "dark"){
+        document.body.classList.add("dark");
+      }
+    }
+  </script>
+</body>
+</html>
